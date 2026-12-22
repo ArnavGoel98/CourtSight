@@ -3,7 +3,7 @@
 **Forecasting the backlog of India's district courts, and checking the forecasts against what actually happened.**
 
 India's district and subordinate courts held **4.77 crore (47.7 million) pending cases** on 31 December 2025. CourtSight
-models where that backlog comes from and where it is heading, using 80.9 million individual court records and the
+models where that backlog comes from and where it is heading, using 80.8 million individual court records and the
 official figures the Ministry of Law & Justice reports to Parliament. Every claim below is reproducible from this repo,
 and the weaker results are reported alongside the strong ones.
 
@@ -13,6 +13,7 @@ and the weaker results are reported alongside the strong ones.
 **[District rankings](https://arnavgoel98.github.io/CourtSight/districts.html)** (sort, filter, download CSV) ·
 **[District map](https://arnavgoel98.github.io/CourtSight/map.html)** ·
 **[A page for every district](https://arnavgoel98.github.io/CourtSight/d/index.html)** (and a [JSON API](https://arnavgoel98.github.io/CourtSight/api/v1/index.json)) ·
+**[The main finding in one minute](https://arnavgoel98.github.io/CourtSight/why.html)** ·
 **[Press kit](https://arnavgoel98.github.io/CourtSight/press.html)** ·
 **[Working paper](https://arnavgoel98.github.io/CourtSight/paper.html)** ([PDF](docs/courtsight-paper.pdf))
 
@@ -50,7 +51,7 @@ the backlog is falling, would clear it in about 33 years. Code: [`backlog_clock.
 [`results/backlog_clock/states.csv`](results/backlog_clock/states.csv).
 
 ### 4. How long a case takes, in every district
-Survival analysis on all 80.9 million cases. Cases still pending when the data was collected count as undecided up to
+Survival analysis on all 80.8 million cases. Cases still pending when the data was collected count as undecided up to
 the month their own district's records end, and cases filed before a district's eCourts records became complete are counted
 only from that date, and districts whose records hold almost no decisions are withheld (see
 [the audit](#auditing-our-own-results)). A civil case filed in 2010–2018 took a median **18 months** to decide and a
@@ -128,7 +129,7 @@ slowing down anyway, not the cost of the change itself. Only 42% of judge-months
 same court number, so courtroom matching is weak. We report this as no reliable estimate rather than publish the
 −10%. Details: [`results/judge_transfer/summary.json`](results/judge_transfer/summary.json).
 
-### 9. A district-level model on 80.9 million cases, graded honestly
+### 9. A district-level model on 80.8 million cases, graded honestly
 - **Model:** quantile models (best case, median, worst case) of each district's 12-month backlog growth and clearance
   ratio (disposals ÷ filings). They are built from every case's filing and decision dates in Development Data Lab's
   eCourts data: 632 districts, 2010–2018.
@@ -143,7 +144,7 @@ same court number, so courtroom matching is weak. We report this as no reliable 
 
 ## Auditing our own results
 We looked for ways the data could mislead (`data_audit.py`, [`results/audit/`](results/audit/)). Every error found in
-the published figures, and what it changed, is listed in [`CORRECTIONS.md`](CORRECTIONS.md). A second, independent
+the published figures, and what it changed, is listed in [`CORRECTIONS.md`](CORRECTIONS.md). A second, separately written
 calculation of every time-to-decision figure, written without the analysis code, runs in CI
 (`tests/test_independent.py`).
 - **Digitisation (fixed).** Recorded filings triple from 2010 to 2018, far faster than real filings, because eCourts
@@ -225,7 +226,7 @@ calculation of every time-to-decision figure, written without the analysis code,
 | `pendency_forecast.py` | District pipeline: stock-flow reconstruction, features, quantile models, validation, attribution, elasticities |
 | `compress_ddl.py`, `ddl_compact/` | Shrinks the 5 GB DDL download to aggregated counts on your own computer |
 | `grade_state_2019.py`, `naive_benchmarks.py` | 2019 grading and the strict benchmarks |
-| `build_site.py`, `site/`, `docs/` | Project site and calculator (built from `results/`, served from `docs/`); `site/card.html` is the link-preview image (`docs/og.png`) |
+| `build_site.py`, `site/`, `docs/` | Project site and calculator (built from `results/`, served from `docs/`); `site/card.html` and `site/card-why.html` are the link-preview images (`docs/og.png`, `docs/og-why.png`) |
 | `district_pages.py`, `docs/d/`, `docs/api/v1/` | A static page and a JSON file for every district (written by `build_site.py`); `site/embed.html` is the embeddable card, `site/press.html` the press kit |
 | `backlog_clock.py`, `time_to_decision.py`, `judge_transfer.py` | Clearance clock, time to decision, judge handover study |
 | `hearings.py` | Where pending cases are stuck, the gap between hearings, and how it relates to delay |

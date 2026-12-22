@@ -4,6 +4,20 @@ Every error found in CourtSight's published figures, newest first, with what cha
 ones that moved; everything else was rerun and is unchanged. The details of each check are in the
 [audit](README.md#auditing-our-own-results) and the code is in this repository's history.
 
+## December 2026: wording and readiness
+
+- **An overclaim about other data.** The site and paper said "no public case-level data exists after 2018". Small public
+  samples do exist. It now says that this project knows of no open, nationwide set of case records after that.
+- **"Independent" was the wrong word.** The second calculation of the results was written separately from the analysis
+  code, but by this project, not by an outside reviewer. The site, README and this log now say "separately written".
+  The work has not been peer reviewed.
+- **Two case counts.** Some pages said 80.9 million cases and others 80.8 million. The files hold 80.94 million records;
+  108,114 of them are dated as decided before they were filed and are dropped, leaving 80.83 million. Every page now
+  says 80.8 million. No result changes.
+- **The 2026 grader.** `grade_2026.py` would have skipped a blank row in the official table without a word and given a
+  wrong grade. It now refuses blank, repeated or non-numeric rows, and a dry run on invented figures is part of the
+  tests. The locked forecast and the scoring rules are unchanged.
+
 ## November 2026: where each district's records end
 
 - **The error.** The records were collected district by district, but every case was followed until its *state's*
@@ -27,7 +41,7 @@ ones that moved; everything else was rerun and is unchanged. The details of each
   (previously 31% against 14%). The typical gap is 60 days (previously 56).
 - **Caseload.** "Busier courtrooms are if anything slightly faster" is withdrawn: the estimate's range now includes
   zero (−1.3 points per SD, 95% interval −2.8 to +0.2). Caseload per courtroom makes no clear difference.
-- **New check.** A second, independent calculation of every national and district figure, written from the rules'
+- **New check.** A second calculation of every national and district figure, written separately from the rules'
   descriptions without the analysis code, now runs in CI (`tests/test_independent.py`). It agrees on all 10 national and 4,787 district results.
 
 ## October 2026: second self-audit

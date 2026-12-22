@@ -34,7 +34,7 @@ HERE: Final = Path(__file__).resolve().parent
 RES: Final = HERE / "results"
 SITE: Final = HERE / "site"
 BASE: Final = "https://arnavgoel98.github.io/CourtSight/"
-PAGES: Final = ["", "calculator.html", "districts.html", "map.html", "paper.html", "press.html", "calculator-hi.html",
+PAGES: Final = ["", "calculator.html", "districts.html", "map.html", "paper.html", "press.html", "why.html", "calculator-hi.html",
                 "courtsight-paper.pdf"]
 LABELS: Final = {
     "civ_suit": "Civil suit (property, contract, money)",
@@ -447,6 +447,23 @@ def coverage_vars(a: dict) -> dict[str, str]:
     }
 
 
+def why_page() -> tuple[dict[str, object], dict[str, str]]:
+    """Data and figures for the one-minute page on decided-only medians (why.html)."""
+    ttd = RES / "time_to_decision"
+    t = pd.read_csv(ttd / "national_decided_only_case_type.csv").set_index("case_type")
+    cv = pd.read_csv(ttd / "curves_same_cases_case_type.csv").set_index("case_type").loc["civ_suit"]
+    a, b = "median_months_decided_only", "median_months_kaplan_meier_same_cases"
+    n = 21                                                        # every 3 months, 0-60
+    data = {"x": [3 * i for i in range(n)], "only": _curve(cv["curve_decided_only"])[:n], "all": _curve(cv["curve_q"])[:n],
+            "med": [int(t.loc["civ_suit", a]), int(t.loc["civ_suit", b])]}
+    rows = t.drop(index="other").sort_values(b, ascending=False)
+    return data, {"why_d": f"{t.loc['civ_suit', 'decided_cases'] / 1e5:.0f}",
+                  "why_n": f"{t.loc['civ_suit', 'same_cases'] / 1e5:.0f}",
+                  "why_rows": "".join(f"<tr><td>{LABELS[k]}</td><td>{r[a]:.0f}</td><td><b>{r[b]:.0f}</b></td></tr>"
+                                      for k, r in rows.iterrows()),
+                  "w_a": f"{data['med'][0] * 24}", "w_b": f"{data['med'][1] * 24}"}
+
+
 def render(template: str, data: dict[str, object], out: Path, lang: str = "en", fill: dict[str, str] | None = None) -> None:
     css = (SITE / "style.css").read_text()
     charts = (SITE / "charts.js").read_text()
@@ -481,6 +498,8 @@ def main() -> None:
     render("map.html", {}, HERE / "docs" / "map.html", fill=pv)
     render("embed.html", {}, HERE / "docs" / "embed.html", fill=n)
     render("press.html", {}, HERE / "docs" / "press.html", fill=pv)
+    wd, wf = why_page()
+    render("why.html", wd, HERE / "docs" / "why.html", fill=pv | wf)
     import district_pages
     pages = list(PAGES)
     print(f"wrote {district_pages.build(pages)} district pages in docs/d/")

@@ -1,0 +1,500 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why Court Delay Looks Shorter</title>
+<meta name="description" content="The same civil suits: 13 months if you count only decided cases, 28 if you count the ones still waiting. Why, in one minute.">
+<link rel="canonical" href="https://arnavgoel98.github.io/CourtSight/why.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%227%22 fill=%22%231f5f8b%22/%3E%3Cpath d=%22M7 23h18M9 23V13m5 10V9m5 14v-7m5 7V11%22 stroke=%22white%22 stroke-width=%222.6%22 stroke-linecap=%22round%22/%3E%3C/svg%3E">
+<meta property="og:type" content="article">
+<meta property="og:title" content="A common way of measuring court delay halves it">
+<meta property="og:description" content="The same civil suits: 13 months if you count only decided cases, 28 if you count the ones still waiting. Why, in one minute.">
+<meta property="og:url" content="https://arnavgoel98.github.io/CourtSight/why.html">
+<meta property="og:image" content="https://arnavgoel98.github.io/CourtSight/og-why.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://arnavgoel98.github.io/CourtSight/og-why.png">
+<style>:root{
+  color-scheme:light;
+  --bg:#f7f6f2;--surface:#fcfcfb;--ink:#0b0b0b;--ink-2:#52514e;--ink-3:#6b6964;--line:#e4e1d9;--grid:#ecebe6;
+  --s1:#2a78d6;--s2:#eb6834;--s3:#1baf7a;--band:rgba(42,120,214,.14);--band-2:rgba(235,104,52,.14);
+  --neg:#c4462a;--pos:#2a78d6;--neutral:#b9b6ae;--hl:#fff3c9;--link:#1f6bc4;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){:root:where(:not([data-theme="light"])){
+  color-scheme:dark;
+  --bg:#121211;--surface:#1a1a19;--ink:#ffffff;--ink-2:#c3c2b7;--ink-3:#8f8d86;--line:#2e2d2a;--grid:#262624;
+  --s1:#3987e5;--s2:#d95926;--s3:#199e70;--band:rgba(57,135,229,.22);--band-2:rgba(217,89,38,.22);
+  --neg:#e0704f;--pos:#3987e5;--neutral:#5c5a55;--hl:#3a3420;--link:#5598e7;
+}}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#121211;--surface:#1a1a19;--ink:#ffffff;--ink-2:#c3c2b7;--ink-3:#8f8d86;--line:#2e2d2a;--grid:#262624;
+  --s1:#3987e5;--s2:#d95926;--s3:#199e70;--band:rgba(57,135,229,.22);--band-2:rgba(217,89,38,.22);
+  --neg:#e0704f;--pos:#3987e5;--neutral:#5c5a55;--hl:#3a3420;--link:#5598e7;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--link);text-underline-offset:2px}
+code{font-family:var(--mono);font-size:.88em}
+.wrap{max-width:980px;margin:0 auto;padding:0 16px}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:20px;height:52px;overflow-x:auto;white-space:nowrap}
+nav b{font-weight:800;letter-spacing:-.01em;margin-right:auto}
+nav a{color:var(--ink-2);text-decoration:none;font-size:.92rem}
+nav a:hover,nav a[aria-current]{color:var(--ink)}
+header.hero{padding:64px 0 28px}
+.kicker{font-family:var(--mono);font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3)}
+h1{font-size:clamp(2rem,5vw,3.3rem);line-height:1.08;letter-spacing:-.025em;margin:10px 0 16px;max-width:17ch}
+h2{font-size:1.6rem;line-height:1.2;letter-spacing:-.015em;margin:0 0 8px}
+h3{font-size:1.05rem;margin:0 0 6px}
+.lede{font-size:1.15rem;color:var(--ink-2);max-width:62ch;margin:0}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:36px 0 8px}
+@media (max-width:800px){.tiles{grid-template-columns:repeat(2,1fr)}}
+.tile{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px}
+.tile .v{font-size:clamp(1.5rem,3.4vw,2.1rem);font-weight:750;letter-spacing:-.02em;font-variant-numeric:tabular-nums;line-height:1.15}
+.tile .l{font-size:.86rem;color:var(--ink-2);margin-top:4px}
+section{padding:56px 0 8px;border-top:1px solid var(--line);margin-top:48px}
+section .num{font-family:var(--mono);color:var(--ink-3);font-size:.85rem}
+.prose{max-width:66ch;color:var(--ink-2)}
+.prose b,.prose strong{color:var(--ink)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px;margin:20px 0}
+.chart{position:relative;width:100%}
+.chart svg{display:block;width:100%;height:auto;overflow:visible}
+.chart text{font-family:inherit;fill:var(--ink-2);font-size:12px}
+.chart .axis line,.chart .axis path{stroke:var(--line)}
+.chart .grid line{stroke:var(--grid)}
+.chart .lab{fill:var(--ink);font-weight:600}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:.85rem;color:var(--ink-2);margin:0 0 10px}
+.legend i{display:inline-block;width:14px;height:3px;border-radius:2px;vertical-align:middle;margin-right:6px}
+.legend i.box{height:10px;width:14px}
+.legend i.dash{background:repeating-linear-gradient(90deg,currentColor 0 4px,transparent 4px 7px)!important}
+.tip{position:absolute;pointer-events:none;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:.82rem;line-height:1.4;box-shadow:0 6px 24px rgba(0,0,0,.12);opacity:0;transition:opacity .1s;min-width:140px;z-index:3;color:var(--ink)}
+.tip b{font-variant-numeric:tabular-nums}
+.tip .k{color:var(--ink-3)}
+.caption{font-size:.85rem;color:var(--ink-3);margin-top:10px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media (max-width:800px){.grid2{grid-template-columns:1fr}}
+.method{font-size:.92rem}
+.method dt{font-weight:650;margin-top:12px}
+.method dd{margin:2px 0 0;color:var(--ink-2)}
+.eq{font-family:var(--mono);font-size:.9rem;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px 12px;overflow-x:auto;color:var(--ink)}
+.hash{font-family:var(--mono);font-size:.75rem;word-break:break-all;color:var(--ink-2)}
+.badge{display:inline-block;font-family:var(--mono);font-size:.72rem;letter-spacing:.04em;text-transform:uppercase;padding:2px 8px;border-radius:999px;border:1px solid var(--line);color:var(--ink-2)}
+.badge.neg{border-color:var(--neg);color:var(--neg)}
+.cta{display:inline-block;margin-top:20px;background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:10px;text-decoration:none;font-weight:650}
+table{border-collapse:collapse;width:100%;font-size:.88rem;font-variant-numeric:tabular-nums}
+th,td{text-align:right;padding:6px 8px;border-bottom:1px solid var(--line)}
+th:first-child,td:first-child{text-align:left}
+th{color:var(--ink-3);font-weight:600;font-size:.78rem;text-transform:uppercase;letter-spacing:.04em}
+details>summary{cursor:pointer;color:var(--ink-2);font-size:.9rem}
+footer{border-top:1px solid var(--line);margin-top:64px;padding:28px 0 48px;font-size:.85rem;color:var(--ink-3)}
+.pick{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media (max-width:700px){.pick{grid-template-columns:1fr}}
+label{display:block;font-size:.75rem;font-weight:650;color:var(--ink-3);text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px}
+select{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);font:inherit}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:2px;background:var(--surface);flex-wrap:wrap}
+.seg button{border:0;background:none;color:var(--ink-2);font:inherit;font-size:.85rem;padding:4px 12px;border-radius:999px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.search input{width:100%;padding:14px 16px;border:1.5px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);font:inherit;font-size:1.1rem}
+.search input:focus{outline:none;border-color:var(--s1);box-shadow:0 0 0 3px var(--band)}
+.hint{font-size:.85rem;color:var(--neg);min-height:1.2em;margin-top:4px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 4px}
+.chip{border:1px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;font-size:.92rem;padding:8px 14px;border-radius:999px;cursor:pointer}
+.chip:hover:not(:disabled){border-color:var(--ink-3)}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip:disabled{opacity:.4;cursor:not-allowed}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.btn{border:1px solid var(--ink);background:var(--ink);color:var(--bg);font:inherit;font-size:.92rem;font-weight:600;padding:9px 16px;border-radius:10px;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn.ghost:hover{border-color:var(--ink-3)}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--s1);outline-offset:2px}
+.finder{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px;margin:28px 0 8px}
+.finder h2{font-size:1.25rem;margin:0 0 4px}
+.finder p{margin:0 0 12px;color:var(--ink-2);font-size:.95rem}
+.finder .row{display:flex;gap:10px}
+.finder .row input{flex:1}
+@media (max-width:560px){.finder .row{flex-direction:column}}
+.jump{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.88rem;margin-top:14px;color:var(--ink-3)}
+.jump a{color:var(--ink-2);text-decoration:none;border-bottom:1px solid var(--line)}
+.jump a:hover{color:var(--ink)}
+details.card>summary{font-weight:600;color:var(--ink)}
+details.card[open]>summary{margin-bottom:12px}
+.hint{display:flex;flex-wrap:wrap;gap:6px;align-items:center;color:var(--ink-2)}
+.hint .chip{font-size:.85rem;padding:5px 12px}
+.hint .err{color:var(--neg)}
+@media (max-width:480px){nav .wrap{gap:12px}nav a{font-size:.85rem}}
+.h3{font-size:1.05rem;margin:0 0 6px}
+
+main{max-width:760px}
+h1{max-width:20ch}
+section{padding:32px 0 0;margin-top:32px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:24px 0 0}
+.two .tile .v{font-size:clamp(1.8rem,7vw,2.8rem)}
+.two .a .v{color:var(--s2)}.two .b .v{color:var(--s1)}
+#toy{display:block;width:100%;height:auto}
+#toy text{font-family:inherit;fill:var(--ink-2);font-size:13px;paint-order:stroke;stroke:var(--surface);stroke-width:4px;stroke-linejoin:round}
+#toy .wait{transition:opacity .25s}
+#toy.only .wait{opacity:.12}
+#toy .med{transition:transform .35s}
+@media (prefers-reduced-motion:reduce){#toy .wait,#toy .med{transition:none}}
+#toy-out{margin:12px 0 0;min-height:3.2em}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><b>CourtSight</b><a href="calculator.html">Calculator</a><a href="districts.html">Rankings</a><a href="map.html">Map</a><a href="d/index.html">Districts</a><a href="index.html">Findings</a><a href="paper.html">Paper</a></div></nav>
+<main class="wrap">
+<header class="hero" style="padding:36px 0 0">
+  <div class="kicker">The main finding, in one minute</div>
+  <h1>A common way of measuring court delay halves it</h1>
+  <p class="lede">How long does an ordinary civil suit take in an Indian district court? The same suits give two very different answers.</p>
+  <div class="two">
+    <div class="tile a"><div class="v">13 months</div><div class="l">median, counting only the suits already decided</div></div>
+    <div class="tile b"><div class="v">28 months</div><div class="l">median, also counting the suits still waiting</div></div>
+  </div>
+</header>
+
+<section>
+  <h2>Why: the slow cases are missing</h2>
+  <p class="prose">A suit that has not been decided has no "time to decision" yet, so a figure built from decided suits leaves it out. But it is often undecided <b>because it is slow</b>. Here are eleven suits filed on the same day, seen three years later.</p>
+  <div class="card">
+    <div class="seg" id="mode" role="group" aria-label="Which suits to count">
+      <button type="button" data-m="only" aria-pressed="false">Only decided suits</button>
+      <button type="button" data-m="all" aria-pressed="true">All eleven suits</button>
+    </div>
+    <svg id="toy" role="img" aria-label="Eleven invented suits: seven decided after 3, 6, 9, 13, 19, 28 and 33 months, four still waiting after 36" style="margin-top:14px"></svg>
+    <p class="prose" id="toy-out" aria-live="polite">The middle suit of all eleven took 28 months. The middle one of the seven already decided took 13.</p>
+    <div class="caption">An invented example, built to give the same two answers as the real suits.</div>
+  </div>
+</section>
+
+<section>
+  <h2>The same thing in 64 lakh real suits</h2>
+  <p class="prose">Each line shows the share of civil suits still undecided as time passes. The median is where a line crosses half.</p>
+  <div class="card">
+    <h3>Share of civil suits still undecided, by months since filing</h3>
+    <div class="legend"><span><i style="background:var(--s2)"></i>Only decided suits</span><span><i style="background:var(--s1)"></i>Counting suits still waiting</span></div>
+    <div id="c-why"></div>
+    <div class="caption">Civil suits filed up to 2018, from the month their district's records became complete. Of these, 36 lakh had been decided when the data was collected. The blue line is a Kaplan–Meier estimate, the standard way in medicine to count patients whose outcome is not known yet.</div>
+  </div>
+  <p class="prose">It is not only civil suits. The gap is wide wherever many cases are still open, and small where most end quickly.</p>
+  <div class="card" style="overflow-x:auto"><table><tr><th>Type of case</th><th>Only decided</th><th>Counting waiting</th></tr><tr><td>Civil suit (property, contract, money)</td><td>13</td><td><b>28</b></td></tr><tr><td>Execution (enforcing a decree)</td><td>12</td><td><b>21</b></td></tr><tr><td>Cheque bounce (NI Act s.138)</td><td>13</td><td><b>20</b></td></tr><tr><td>Sessions trial (serious crime)</td><td>9</td><td><b>19</b></td></tr><tr><td>Motor accident claim</td><td>12</td><td><b>18</b></td></tr><tr><td>Divorce / family</td><td>9</td><td><b>12</b></td></tr><tr><td>Other civil application</td><td>6</td><td><b>11</b></td></tr><tr><td>Criminal case before a magistrate</td><td>2</td><td><b>7</b></td></tr><tr><td>Bail application</td><td>0</td><td><b>0</b></td></tr></table><div class="caption">Median months from filing to decision, on the same cases in both columns.</div></div>
+</section>
+
+<section>
+  <h2>What to ask of any delay figure</h2>
+  <p class="prose"><b>Does it count the cases still waiting?</b> If it is an average over decided cases, treat it as a lower limit.</p>
+  <ul class="prose">
+    <li>"Decided" here means closed in any way, including dismissed, withdrawn or settled.</li>
+    <li>The records hold about 61% of the filings that official figures imply for 2015–2018, and stop with cases filed in 2018. They do not describe today's courts.</li>
+    <li>This is a student project and has not been peer reviewed. The code is public, and mistakes found so far are in the <a href="https://github.com/ArnavGoel98/CourtSight/blob/main/CORRECTIONS.md">corrections log</a>. If you find another, please <a href="https://github.com/ArnavGoel98/CourtSight/issues">say so</a>.</li>
+  </ul>
+  <a class="cta" href="calculator.html">See how long cases took in your district →</a>
+</section>
+</main>
+<footer><div class="wrap">CourtSight by Arnav Goel · <a href="https://github.com/ArnavGoel98/CourtSight">Code and method</a></div></footer>
+<script>
+// Minimal SVG charts: line/step chart with bands and a crosshair tooltip, and a diverging horizontal bar chart.
+const NS = "http://www.w3.org/2000/svg";
+function el(tag, attrs = {}, parent) {
+  const e = document.createElementNS(NS, tag);
+  for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v);
+  if (parent) parent.appendChild(e);
+  return e;
+}
+// accessible name for a chart: its own label, else the heading or caption of the card or figure holding it
+function chartLabel(host, opts) {
+  const box = host.closest(".card,figure"), h = box && box.querySelector("h3,figcaption");
+  return opts.label || (h ? h.textContent.trim() : "Chart");
+}
+function niceTicks(lo, hi, n = 5) {
+  const span = hi - lo, step0 = span / n, mag = 10 ** Math.floor(Math.log10(step0));
+  const step = [1, 2, 2.5, 5, 10].map(m => m * mag).find(s => span / s <= n) || 10 * mag;
+  const out = [];
+  for (let v = Math.ceil(lo / step) * step; v <= hi + 1e-9; v += step) out.push(+v.toFixed(10));
+  return out;
+}
+function tooltip(host) {
+  const t = document.createElement("div");
+  t.className = "tip";
+  host.appendChild(t);
+  return t;
+}
+function placeTip(tip, host, px, py) {
+  const w = host.clientWidth, tw = tip.offsetWidth;
+  tip.style.left = Math.min(Math.max(px + 14, 0), w - tw) + "px";
+  tip.style.top = Math.max(py - 20, 0) + "px";
+}
+
+// opts: {x:[...], series:[{name, values, color, dash, width, band:{lo,hi,color}, step}], yfmt, xfmt, tipx,
+//        ymin, ymax, height, marks:[{x, label}], xticks, yticks}
+function lineChart(host, opts) {
+  host.innerHTML = "";
+  host.classList.add("chart");
+  const W = Math.max(host.clientWidth, 300), H = opts.height || Math.round(Math.min(380, Math.max(240, W * 0.5)));
+  const m = {t: 16, r: opts.right ?? 24, b: 30, l: opts.left ?? 52};
+  const svg = el("svg", {viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": chartLabel(host, opts)}, host);
+  const xs = opts.x, n = xs.length;
+  const all = opts.series.flatMap(s => [...s.values, ...(s.band ? [...s.band.lo, ...s.band.hi] : [])]).filter(v => v != null);
+  const ymin = opts.ymin ?? Math.min(...all), ymax = opts.ymax ?? Math.max(...all);
+  const x0 = opts.xmin ?? xs[0], x1 = opts.xmax ?? xs[n - 1];
+  const X = v => m.l + (v - x0) / (x1 - x0) * (W - m.l - m.r);
+  const Y = v => H - m.b - (v - ymin) / (ymax - ymin) * (H - m.t - m.b);
+  const g = el("g", {class: "grid"}, svg), ax = el("g", {class: "axis"}, svg);
+  for (const t of opts.yticks || niceTicks(ymin, ymax, 5)) {
+    el("line", {x1: m.l, x2: W - m.r, y1: Y(t), y2: Y(t)}, g);
+    el("text", {x: m.l - 8, y: Y(t) + 4, "text-anchor": "end"}, ax).textContent = (opts.yfmt || String)(t);
+  }
+  el("line", {x1: m.l, x2: W - m.r, y1: H - m.b, y2: H - m.b}, ax);
+  for (const t of opts.xticks || xs) {
+    el("text", {x: X(t), y: H - m.b + 18, "text-anchor": "middle"}, ax).textContent = (opts.xfmt || String)(t);
+  }
+  for (const mk of opts.marks || []) {
+    el("line", {x1: X(mk.x), x2: X(mk.x), y1: m.t, y2: H - m.b, stroke: "var(--ink-3)", "stroke-dasharray": "3 4"}, svg);
+    el("text", {x: X(mk.x) + 6, y: m.t + 10, class: "lab", "font-size": 11}, svg).textContent = mk.label;
+  }
+  const path = (vals, step) => {
+    let d = "", pen = false, prev = null;
+    vals.forEach((v, i) => {
+      if (v == null) { pen = false; return; }
+      if (!pen) d += `M${X(xs[i])},${Y(v)}`;
+      else if (step) d += `H${X(xs[i])}V${Y(v)}`;
+      else d += `L${X(xs[i])},${Y(v)}`;
+      pen = true; prev = v;
+    });
+    return d;
+  };
+  for (const s of opts.series) {
+    if (!s.band) continue;
+    const idx = s.band.lo.map((v, i) => v == null ? null : i).filter(i => i != null);
+    if (!idx.length) continue;
+    const d = idx.map((i, k) => `${k ? "L" : "M"}${X(xs[i])},${Y(s.band.hi[i])}`).join("") +
+      idx.slice().reverse().map(i => `L${X(xs[i])},${Y(s.band.lo[i])}`).join("") + "Z";
+    el("path", {d, fill: s.band.color || "var(--band)", stroke: "none"}, svg);
+  }
+  for (const s of opts.series) {
+    el("path", {d: path(s.values, s.step), fill: "none", stroke: s.color, "stroke-width": s.width || 2,
+      "stroke-dasharray": s.dash || "", "stroke-linejoin": "round", "stroke-linecap": "round", opacity: s.opacity ?? 1}, svg);
+    if (s.label) {
+      let i = s.values.length - 1;
+      while (i > 0 && s.values[i] == null) i--;
+      el("text", {x: X(xs[i]) + 6, y: Y(s.values[i]) + 4 + (s.labelDy || 0), class: "lab", "font-size": 12}, svg).textContent = s.label;
+    }
+  }
+  // crosshair + tooltip
+  const tip = tooltip(host);
+  const cross = el("line", {y1: m.t, y2: H - m.b, stroke: "var(--ink-3)", opacity: 0}, svg);
+  const dots = opts.series.filter(s => !s.noTip).map(s => el("circle", {r: 4, fill: s.color, stroke: "var(--surface)", "stroke-width": 2, opacity: 0}, svg));
+  const hit = el("rect", {x: m.l, y: m.t, width: W - m.l - m.r, height: H - m.t - m.b, fill: "transparent"}, svg);
+  const move = ev => {
+    const r = svg.getBoundingClientRect(), px = (ev.clientX - r.left) * W / r.width;
+    let i = 0, best = Infinity;
+    xs.forEach((v, k) => { const d = Math.abs(X(v) - px); if (d < best) { best = d; i = k; } });
+    cross.setAttribute("x1", X(xs[i])); cross.setAttribute("x2", X(xs[i])); cross.setAttribute("opacity", .6);
+    const rows = [];
+    opts.series.filter(s => !s.noTip).forEach((s, k) => {
+      const v = s.values[i];
+      dots[k].setAttribute("opacity", v == null ? 0 : 1);
+      if (v != null) { dots[k].setAttribute("cx", X(xs[i])); dots[k].setAttribute("cy", Y(v)); }
+      if (v != null) rows.push(`<div><span style="color:${s.color}">●</span> <span class="k">${s.name}</span> <b>${(opts.tipfmt || opts.yfmt || String)(v)}</b>${s.band && s.band.lo[i] != null ? ` <span class="k">(${(opts.tipfmt || opts.yfmt)(s.band.lo[i])}–${(opts.tipfmt || opts.yfmt)(s.band.hi[i])})</span>` : ""}</div>`);
+    });
+    tip.innerHTML = `<div class="k">${(opts.tipx || opts.xfmt || String)(xs[i])}</div>` + rows.join("");
+    tip.style.opacity = rows.length ? 1 : 0;
+    placeTip(tip, host, X(xs[i]) * r.width / W, (ev.clientY - r.top));
+  };
+  hit.addEventListener("pointermove", move);
+  hit.addEventListener("pointerleave", () => { tip.style.opacity = 0; cross.setAttribute("opacity", 0); dots.forEach(d => d.setAttribute("opacity", 0)); });
+  return {X, Y, svg};
+}
+
+// rows: [{name, value, note}] -> horizontal bars around zero; colours: positive = --neg (worse), negative = --pos
+function divergingBars(host, rows, opts = {}) {
+  host.innerHTML = "";
+  host.classList.add("chart");
+  const W = Math.max(host.clientWidth, 300), rh = 22, m = {t: 8, r: 56, b: 26, l: Math.min(150, W * 0.34)};
+  const H = m.t + m.b + rows.length * rh;
+  const svg = el("svg", {viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": chartLabel(host, opts)}, host);
+  const vals = rows.map(r => r.value), lo = Math.min(0, ...vals), hi = Math.max(0, ...vals);
+  const X = v => m.l + (v - lo) / (hi - lo) * (W - m.l - m.r);
+  const g = el("g", {class: "grid"}, svg), ax = el("g", {class: "axis"}, svg);
+  for (const t of niceTicks(lo, hi, 5)) {
+    el("line", {x1: X(t), x2: X(t), y1: m.t, y2: H - m.b}, g);
+    el("text", {x: X(t), y: H - 8, "text-anchor": "middle"}, ax).textContent = (opts.fmt || String)(t);
+  }
+  const tip = tooltip(host);
+  rows.forEach((r, i) => {
+    const y = m.t + i * rh, x0 = X(0), x1 = X(r.value);
+    el("text", {x: m.l - 8, y: y + rh / 2 + 4, "text-anchor": "end"}, svg).textContent = r.name;
+    const w = Math.max(Math.abs(x1 - x0), 1.5);
+    const bar = el("rect", {x: Math.min(x0, x1), y: y + 4, width: w, height: rh - 8, rx: 3,
+      fill: r.value > 0 ? "var(--neg)" : "var(--pos)"}, svg);
+    el("text", {x: (r.value > 0 ? x1 + 6 : x0 + 6), y: y + rh / 2 + 4, "font-size": 11}, svg).textContent = (opts.fmt || String)(r.value);
+    const hitr = el("rect", {x: 0, y, width: W, height: rh, fill: "transparent"}, svg);
+    hitr.addEventListener("pointermove", ev => {
+      const b = svg.getBoundingClientRect();
+      tip.innerHTML = `<b>${r.name}</b><div>${r.note || ""}</div>`;
+      tip.style.opacity = 1;
+      bar.setAttribute("opacity", .8);
+      placeTip(tip, host, ev.clientX - b.left, ev.clientY - b.top);
+    });
+    hitr.addEventListener("pointerleave", () => { tip.style.opacity = 0; bar.setAttribute("opacity", 1); });
+  });
+  el("line", {x1: X(0), x2: X(0), y1: m.t, y2: H - m.b, stroke: "var(--ink-3)"}, svg);
+}
+const fmtL = v => (v / 1e5).toLocaleString("en-IN", {maximumFractionDigits: 0}) + " L";
+const fmtCr = v => (v / 1e7).toFixed(2) + " cr";
+const fmtPct = v => (v > 0 ? "+" : "") + Math.round(v * 100) + "%";
+const fmtPct1 = v => (v > 0 ? "+" : "") + (v * 100).toFixed(1) + "%";
+const onResize = fn => { let w = 0; new ResizeObserver(es => { const nw = Math.round(es[0].contentRect.width); if (nw !== w) { w = nw; fn(); } }).observe(document.body); };
+
+// stacked columns (or side by side with opts.grouped). cats:[labels], stacks:[{name, values, color}]
+function columnChart(host, cats, stacks, opts = {}) {
+  host.innerHTML = "";
+  host.classList.add("chart");
+  const W = Math.max(host.clientWidth, 300), H = opts.height || Math.round(Math.min(320, Math.max(220, W * 0.42)));
+  const m = {t: 12, r: 12, b: 30, l: opts.left ?? 52};
+  const svg = el("svg", {viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": chartLabel(host, opts)}, host);
+  const tot = cats.map((_, i) => opts.grouped ? Math.max(...stacks.map(s => s.values[i])) : stacks.reduce((a, s) => a + s.values[i], 0));
+  const ymax = opts.ymax ?? Math.max(...tot);
+  const bw = (W - m.l - m.r) / cats.length, Y = v => H - m.b - v / ymax * (H - m.t - m.b);
+  const g = el("g", {class: "grid"}, svg), ax = el("g", {class: "axis"}, svg);
+  for (const t of niceTicks(0, ymax, 4)) {
+    el("line", {x1: m.l, x2: W - m.r, y1: Y(t), y2: Y(t)}, g);
+    el("text", {x: m.l - 8, y: Y(t) + 4, "text-anchor": "end"}, ax).textContent = (opts.yfmt || String)(t);
+  }
+  const tip = tooltip(host);
+  cats.forEach((c, i) => {
+    let base = 0;
+    const x = m.l + i * bw + bw * 0.14, w = bw * 0.72, rects = [];
+    stacks.forEach((s, k) => {
+      const v = s.values[i];
+      if (opts.grouped) {   // side by side, with a 2px surface gap between neighbouring bars
+        const gw = w / stacks.length;
+        rects.push(el("rect", {x: x + k * gw + 1, y: Y(v), width: Math.max(gw - 2, 1), height: Math.max(Y(0) - Y(v), 0), fill: s.color, rx: 2}, svg));
+        return;
+      }
+      rects.push(el("rect", {x, y: Y(base + v), width: w, height: Math.max(Y(base) - Y(base + v), 0), fill: s.color, rx: 2}, svg));
+      base += v;
+    });
+    el("text", {x: x + w / 2, y: H - m.b + 18, "text-anchor": "middle"}, ax).textContent = c;
+    const hit = el("rect", {x: m.l + i * bw, y: m.t, width: bw, height: H - m.t - m.b, fill: "transparent"}, svg);
+    hit.addEventListener("pointermove", ev => {
+      const b = svg.getBoundingClientRect();
+      tip.innerHTML = `<div class="k">${(opts.tipx || String)(c)}</div>` + stacks.map(s =>
+        `<div><span style="color:${s.color}">●</span> <span class="k">${s.name}</span> <b>${(opts.tipfmt || opts.yfmt || String)(s.values[i])}</b></div>`).join("");
+      tip.style.opacity = 1; rects.forEach(r => r.setAttribute("opacity", .8));
+      placeTip(tip, host, ev.clientX - b.left, ev.clientY - b.top);
+    });
+    hit.addEventListener("pointerleave", () => { tip.style.opacity = 0; rects.forEach(r => r.setAttribute("opacity", 1)); });
+  });
+  el("line", {x1: m.l, x2: W - m.r, y1: H - m.b, y2: H - m.b}, ax);
+}
+
+// points:[{x, y, r?, name, note}]; opts: xfmt, yfmt, xlab, ylab, xlog
+function scatter(host, pts, opts = {}) {
+  host.innerHTML = "";
+  host.classList.add("chart");
+  const W = Math.max(host.clientWidth, 300), H = opts.height || Math.round(Math.min(380, Math.max(260, W * 0.55)));
+  const m = {t: 12, r: 16, b: 44, l: 56};
+  const svg = el("svg", {viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": chartLabel(host, opts)}, host);
+  const xv = pts.map(p => p.x), yv = pts.map(p => p.y);
+  const x0 = opts.xmin ?? Math.min(...xv), x1 = opts.xmax ?? Math.max(...xv), y0 = opts.ymin ?? Math.min(...yv), y1 = opts.ymax ?? Math.max(...yv);
+  const X = v => m.l + (v - x0) / (x1 - x0) * (W - m.l - m.r), Y = v => H - m.b - (v - y0) / (y1 - y0) * (H - m.t - m.b);
+  const g = el("g", {class: "grid"}, svg), ax = el("g", {class: "axis"}, svg);
+  for (const t of niceTicks(y0, y1, 5)) {
+    el("line", {x1: m.l, x2: W - m.r, y1: Y(t), y2: Y(t)}, g);
+    el("text", {x: m.l - 8, y: Y(t) + 4, "text-anchor": "end"}, ax).textContent = (opts.yfmt || String)(t);
+  }
+  for (const t of niceTicks(x0, x1, 6)) {
+    el("line", {x1: X(t), x2: X(t), y1: m.t, y2: H - m.b}, g);
+    el("text", {x: X(t), y: H - m.b + 18, "text-anchor": "middle"}, ax).textContent = (opts.xfmt || String)(t);
+  }
+  el("text", {x: (m.l + W - m.r) / 2, y: H - 6, "text-anchor": "middle"}, ax).textContent = opts.xlab || "";
+  el("text", {x: 12, y: (m.t + H - m.b) / 2, "text-anchor": "middle", transform: `rotate(-90 12 ${(m.t + H - m.b) / 2})`}, ax).textContent = opts.ylab || "";
+  if (opts.fit) {  // least-squares line
+    const n = pts.length, mx = xv.reduce((a, b) => a + b) / n, my = yv.reduce((a, b) => a + b) / n;
+    const b = pts.reduce((a, p) => a + (p.x - mx) * (p.y - my), 0) / pts.reduce((a, p) => a + (p.x - mx) ** 2, 0);
+    el("line", {x1: X(x0), x2: X(x1), y1: Y(my + b * (x0 - mx)), y2: Y(my + b * (x1 - mx)), stroke: "var(--s2)", "stroke-width": 2, "stroke-dasharray": "6 4"}, svg);
+  }
+  const tip = tooltip(host), dots = [];
+  for (const p of pts) dots.push(el("circle", {cx: X(p.x), cy: Y(p.y), r: p.r || 3.2, fill: p.color || "var(--s1)", "fill-opacity": .5, stroke: p.color || "var(--s1)", "stroke-opacity": .8, "stroke-width": .8}, svg));
+  const hit = el("rect", {x: m.l, y: m.t, width: W - m.l - m.r, height: H - m.t - m.b, fill: "transparent"}, svg);
+  let on = null;
+  hit.addEventListener("pointermove", ev => {
+    const b = svg.getBoundingClientRect(), px = (ev.clientX - b.left) * W / b.width, py = (ev.clientY - b.top) * H / b.height;
+    let k = -1, best = 400;
+    pts.forEach((p, i) => { const d = (X(p.x) - px) ** 2 + (Y(p.y) - py) ** 2; if (d < best) { best = d; k = i; } });
+    if (on) on.setAttribute("fill-opacity", .5);
+    if (k < 0) { tip.style.opacity = 0; return; }
+    on = dots[k]; on.setAttribute("fill-opacity", 1);
+    tip.innerHTML = `<b>${pts[k].name}</b><div class="k">${pts[k].note || ""}</div>`;
+    tip.style.opacity = 1;
+    placeTip(tip, host, X(pts[k].x) * b.width / W, Y(pts[k].y) * b.height / H);
+  });
+  hit.addEventListener("pointerleave", () => { tip.style.opacity = 0; if (on) on.setAttribute("fill-opacity", .5); });
+}
+
+// rows:[{name, v, lo, hi}] -> point estimates with intervals around zero
+function dotWhisker(host, rows, opts = {}) {
+  host.innerHTML = "";
+  host.classList.add("chart");
+  const W = Math.max(host.clientWidth, 300), rh = 30, m = {t: 8, r: 20, b: 28, l: Math.min(190, W * 0.42)};
+  const H = m.t + m.b + rows.length * rh;
+  const svg = el("svg", {viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": chartLabel(host, opts)}, host);
+  const lo = Math.min(0, ...rows.map(r => r.lo)), hi = Math.max(0, ...rows.map(r => r.hi));
+  const X = v => m.l + (v - lo) / (hi - lo) * (W - m.l - m.r);
+  const g = el("g", {class: "grid"}, svg), ax = el("g", {class: "axis"}, svg);
+  for (const t of niceTicks(lo, hi, 5)) {
+    el("line", {x1: X(t), x2: X(t), y1: m.t, y2: H - m.b}, g);
+    el("text", {x: X(t), y: H - 8, "text-anchor": "middle"}, ax).textContent = (opts.fmt || String)(t);
+  }
+  el("line", {x1: X(0), x2: X(0), y1: m.t, y2: H - m.b, stroke: "var(--ink-3)"}, svg);
+  rows.forEach((r, i) => {
+    const y = m.t + i * rh + rh / 2, c = r.lo > 0 ? "var(--neg)" : r.hi < 0 ? "var(--pos)" : "var(--neutral)";
+    el("text", {x: m.l - 10, y: y + 4, "text-anchor": "end"}, svg).textContent = r.name;
+    el("line", {x1: X(r.lo), x2: X(r.hi), y1: y, y2: y, stroke: c, "stroke-width": 3, "stroke-linecap": "round"}, svg);
+    el("circle", {cx: X(r.v), cy: y, r: 5.5, fill: c, stroke: "var(--surface)", "stroke-width": 2}, svg);
+  });
+}
+const fmtPP = v => (v > 0 ? "+" : "") + (v * 100).toFixed(Math.abs(v) < 0.1 ? 1 : 0) + " pt";
+
+const D={"x":[0,3,6,9,12,15,18,21,24,27,30,33,36,39,42,45,48,51,54,57,60],"only":[0.959,0.825,0.709,0.607,0.522,0.45,0.388,0.334,0.287,0.246,0.211,0.18,0.153,0.13,0.11,0.092,0.076,0.063,0.052,0.043,0.035],"all":[0.977,0.901,0.832,0.769,0.714,0.665,0.621,0.581,0.543,0.509,0.478,0.449,0.421,0.396,0.372,0.348,0.326,0.306,0.287,0.268,0.251],"med":[13,28]};
+(function(){
+  const S=[3,6,9,13,19,28,33,null,null,null,null], svg=document.getElementById("toy"), L=8, rh=25;
+  let mode="all", X, med;
+  const build=()=>{    // drawn at the card's own width, so labels keep their size on a phone
+  const W=Math.max(svg.parentNode.clientWidth-40,240);
+  svg.innerHTML=""; svg.setAttribute("viewBox",`0 0 ${W} 330`); X=m=>L+m/36*(W-L-100);
+  S.forEach((m,i)=>{
+    const g=el("g",{class:m?"done":"wait"},svg), y=12+i*rh, end=X(m||36);
+    el("line",{x1:X(0),x2:end,y1:y,y2:y,stroke:m?"var(--s2)":"var(--s1)","stroke-width":9,"stroke-linecap":"round"},g);
+    el("text",{x:end+12,y:y+4.5},g).textContent=m?m+" months":"still waiting";
+  });
+  for(const t of [0,12,24,36]) el("text",{x:X(t),y:312,"text-anchor":t?"middle":"start"},svg).textContent=t?t/12+(t===12?" year":" years"):"filed";
+  med=el("g",{class:"med"},svg);
+  el("line",{x1:0,x2:0,y1:2,y2:290,stroke:"var(--ink)","stroke-width":2,"stroke-dasharray":"5 4"},med);
+  svg.prepend(med);
+  };
+  const set=m=>{
+    mode=m;
+    svg.classList.toggle("only",m==="only");
+    med.style.transform=`translateX(${X(m==="only"?13:28)}px)`;
+    document.querySelectorAll("#mode button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.m===m));
+    document.getElementById("toy-out").innerHTML=m==="only"
+      ?"Seven suits have been decided, and the middle one took <b>13 months</b>. The four still waiting have dropped out of the count."
+      :"All eleven are counted. The middle one, sixth in line, took <b>28 months</b>. The four still waiting are known to be slower than that.";
+  };
+  document.querySelectorAll("#mode button").forEach(b=>b.onclick=()=>set(b.dataset.m));
+  build(); set("all");
+  onResize(()=>{build(); set(mode);});
+})();
+const draw=()=>lineChart(document.getElementById("c-why"),{x:D.x,xticks:[0,12,24,36,48,60],ymin:0,ymax:1,yticks:[0,.25,.5,.75,1],
+  yfmt:v=>Math.round(v*100)+"%",tipx:v=>v+" months after filing",
+  series:[{name:"Half",values:D.x.map(()=>.5),color:"var(--ink-3)",dash:"3 4",width:1,noTip:true},
+    {name:"Only decided suits",values:D.only,color:"var(--s2)",width:2.5},{name:"Counting suits still waiting",values:D.all,color:"var(--s1)",width:2.5}],
+  marks:D.med.map(v=>({x:v,label:v+(innerWidth<600?"":" months")}))});
+draw(); onResize(draw);
+</script>
+</body>
+</html>

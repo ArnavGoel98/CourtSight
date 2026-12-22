@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CourtSight</title>
-<meta name="description" content="India's district-court backlog, measured: 80.9 million case records, official series to 2025, a locked forecast for 2026, and how long cases really take.">
+<meta name="description" content="India's district-court backlog, measured: 80.8 million case records, official series to 2025, a locked forecast for 2026, and how long cases really take.">
 <link rel="canonical" href="https://arnavgoel98.github.io/CourtSight/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%227%22 fill=%22%231f5f8b%22/%3E%3Cpath d=%22M7 23h18M9 23V13m5 10V9m5 14v-7m5 7V11%22 stroke=%22white%22 stroke-width=%222.6%22 stroke-linecap=%22round%22/%3E%3C/svg%3E">
 <meta property="og:type" content="website">
 <meta property="og:title" content="CourtSight: India's court backlog, measured">
-<meta property="og:description" content="India's district-court backlog, measured: 80.9 million case records, official series to 2025, a locked forecast for 2026, and how long cases really take.">
+<meta property="og:description" content="India's district-court backlog, measured: 80.8 million case records, official series to 2025, a locked forecast for 2026, and how long cases really take.">
 <meta property="og:url" content="https://arnavgoel98.github.io/CourtSight/">
 <meta property="og:image" content="https://arnavgoel98.github.io/CourtSight/og.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -17,7 +17,7 @@
 <link rel="prefetch" href="calc-data.json">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset",
 "name":"CourtSight: time to decision in India's district courts, by district and case type (2010-2018 filings)",
-"description":"Kaplan-Meier estimates of how long cases took in every Indian district court, for ten case types, from 80.9 million eCourts case records filed 2010-2018 (Development Data Lab), corrected for uneven digitisation, with 90% rank intervals; plus official state-wise pending cases 2014-2025, a COVID excess-backlog estimate and a locked forecast for 31 December 2026. Aggregates only.",
+"description":"Kaplan-Meier estimates of how long cases took in every Indian district court, for ten case types, from 80.8 million eCourts case records filed 2010-2018 (Development Data Lab), corrected for uneven digitisation, with 90% rank intervals; plus official state-wise pending cases 2014-2025, a COVID excess-backlog estimate and a locked forecast for 31 December 2026. Aggregates only.",
 "url":"https://arnavgoel98.github.io/CourtSight/","sameAs":"https://github.com/ArnavGoel98/CourtSight",
 "creator":{"@type":"Person","name":"Arnav Goel"},"license":"https://creativecommons.org/licenses/by-nc-sa/4.0/",
 "isBasedOn":["https://www.devdatalab.org/judicial-data","https://sansad.in/"],
@@ -40,7 +40,7 @@
 <header class="hero">
   <div class="kicker">India · district &amp; subordinate courts · 2010–2026</div>
   <h1 id="h1">Crore cases are waiting in India's district courts.</h1>
-  <p class="lede">What 80.9 million court records and the government's own figures say about how long justice takes, district by district.</p>
+  <p class="lede">What 80.8 million court records and the government's own figures say about how long justice takes, district by district.</p>
   <p class="live" id="live" aria-live="off"></p>
   <form class="finder" id="finder">
     <h2>How long do cases take in your district?</h2>
@@ -82,11 +82,11 @@
   <div class="card">
     <div class="seg" id="seg" role="group" aria-label="Case types"></div>
     <div id="c-km" style="margin-top:12px"></div>
-    <div class="caption">80.9 million cases filed 2010–2018. Up to four highlighted types (coloured underline = line colour), the rest in grey. Pick case types above; hover to read the share still pending at any month.</div>
+    <div class="caption">80.8 million cases filed 2010–2018. Up to four highlighted types (coloured underline = line colour), the rest in grey. Pick case types above; hover to read the share still pending at any month.</div>
   </div>
   <div class="card" style="overflow-x:auto"><table id="t-ttd"></table></div>
   <div class="card">
-    <h3>Why the usual numbers understate delay</h3>
+    <h3>Why the usual numbers understate delay (<a href="why.html">one-minute version</a>)</h3>
     <p class="prose" id="naive-text" style="margin:0 0 10px"></p>
     <div style="overflow-x:auto"><table id="t-naive"></table></div>
     <div class="caption">"Decided cases only": the median time from filing to decision among cases already decided when the data was collected, the way delay is often quoted. Kaplan–Meier: the same cases, with those still waiting counted as waiting. Source: <code>time_to_decision.py</code>.</div>
@@ -170,7 +170,7 @@
   <div class="num">08</div>
   <h2>What could be wrong with this? <span class="badge">audit</span></h2>
   <p class="prose" id="audit-text"></p>
-  <p class="prose">Every error found in the published figures, and what it changed, is listed in the <a href="https://github.com/ArnavGoel98/CourtSight/blob/main/CORRECTIONS.md">corrections log</a>. A second, independent calculation of every time-to-decision figure, written without the analysis code, checks the results on every change.</p>
+  <p class="prose">Every error found in the published figures, and what it changed, is listed in the <a href="https://github.com/ArnavGoel98/CourtSight/blob/main/CORRECTIONS.md">corrections log</a>. A second, separately written calculation of every time-to-decision figure, written without the analysis code, checks the results on every change.</p>
   <div class="card">
     <h3>Share of cases decided within a year, by year filed</h3>
     <div class="legend"><span><i style="background:var(--s1)"></i>Filed after the district's records became complete</span><span><i style="background:var(--s2)"></i>Filed before (seen only if still pending then)</span></div>
@@ -217,7 +217,7 @@
     <dt>Reproducible</dt>
     <dd>Every number on this page is rebuilt from the repository by CI on each change. Only aggregates are published: no case-level rows and no names of people.</dd>
     <dt>Limits</dt>
-    <dd>No public case-level data exists after 2018, and the 2023–2025 series has no disposal figures. "Decided" includes dismissals, withdrawals and transfers. The data cannot say how many judges would be needed.</dd>
+    <dd>The case records stop with cases filed in 2018, and this project knows of no open, nationwide set of case records after that. The 2023–2025 series has no disposal figures. "Decided" includes dismissals, withdrawals and transfers. The data cannot say how many judges would be needed.</dd>
   </dl></div>
   </div>
   </details>
@@ -235,7 +235,7 @@
   <tr><td><a href="https://github.com/ArnavGoel98/CourtSight/blob/main/results/covid_excess/by_state_2021.csv">covid_excess/by_state_2021.csv</a></td><td>COVID excess backlog by state</td></tr>
   <tr><td><a href="https://github.com/ArnavGoel98/CourtSight/blob/main/results/forecast_2026/forecast_states_2026.csv">forecast_states_2026.csv</a></td><td>Locked forecast for 31.12.2026, every state</td></tr>
   <tr><td><a href="https://github.com/ArnavGoel98/CourtSight/blob/main/official_series.py">official_series.py</a></td><td>The official state series 2014–2025, transcribed with sources and checks</td></tr>
-  <tr><td><a href="https://github.com/ArnavGoel98/CourtSight/tree/main/ddl_compact">ddl_compact/</a></td><td>80.9 million case records compressed to filing × decision month counts (21 MB)</td></tr>
+  <tr><td><a href="https://github.com/ArnavGoel98/CourtSight/tree/main/ddl_compact">ddl_compact/</a></td><td>80.8 million case records compressed to filing × decision month counts (21 MB)</td></tr>
   </table></div>
   <p class="prose">A full write-up of the methods and results is in the <a href="paper.html">working paper</a> (<a href="courtsight-paper.pdf">PDF</a>).</p>
   <p class="prose">To cite: Goel, A. (2026). <i>CourtSight: measuring and forecasting India's district-court backlog.</i> https://github.com/ArnavGoel98/CourtSight</p>

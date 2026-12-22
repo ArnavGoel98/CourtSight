@@ -77,6 +77,9 @@ def test_decided_only() -> None:
     c = pd.DataFrame(rows, columns=["district_id", "f", "d", "case_type", "n"])
     d = ttd.decided_only(c).set_index("case_type")
     assert d.loc["civil", "decided_cases"] == 40 and d.loc["civil", "median_months_decided_only"] == 6
+    curve = [float(v) for v in d.loc["civil", "curve_decided_only"].split()]   # every 3 months
+    assert len(curve) == 41 and all(a >= b for a, b in zip(curve, curve[1:]))
+    assert curve[1] > 0.5 >= curve[2] and curve[-1] == 0                       # crosses half at the median, month 6
     km = ttd.km_table(c, min_cases=50).set_index(["district_id", "case_type"])
     assert np.isnan(km.loc[(1001, "civil"), "median_months"])
 

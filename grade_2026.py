@@ -30,6 +30,9 @@ def main() -> None:
     missing = sorted(set(fc.index) - set(act.index))
     if missing:
         raise SystemExit(f"actual file is missing states: {missing}")
+    bad = sorted(act.index[act.index.duplicated()]) + sorted(act.index[~(pd.to_numeric(act, errors="coerce") > 0)])
+    if bad:   # a blank or repeated row would otherwise be skipped or counted twice without a word
+        raise SystemExit(f"actual file has repeated, blank or non-numeric rows for: {bad}")
     d = fc.join(act)
     w = d["pending_2025"] / d["pending_2025"].sum()
     g_act = np.log(d["pending_2026"] / d["pending_2025"])

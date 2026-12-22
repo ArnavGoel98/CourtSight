@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why Court Delay Looks Shorter</title>
+<meta name="description" content="The same civil suits: {{nv_civ}} months if you count only decided cases, {{nv_civ_km}} if you count the ones still waiting. Why, in one minute.">
+<link rel="canonical" href="https://arnavgoel98.github.io/CourtSight/why.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%227%22 fill=%22%231f5f8b%22/%3E%3Cpath d=%22M7 23h18M9 23V13m5 10V9m5 14v-7m5 7V11%22 stroke=%22white%22 stroke-width=%222.6%22 stroke-linecap=%22round%22/%3E%3C/svg%3E">
+<meta property="og:type" content="article">
+<meta property="og:title" content="A common way of measuring court delay halves it">
+<meta property="og:description" content="The same civil suits: {{nv_civ}} months if you count only decided cases, {{nv_civ_km}} if you count the ones still waiting. Why, in one minute.">
+<meta property="og:url" content="https://arnavgoel98.github.io/CourtSight/why.html">
+<meta property="og:image" content="https://arnavgoel98.github.io/CourtSight/og-why.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://arnavgoel98.github.io/CourtSight/og-why.png">
+<style>/*CSS*/
+main{max-width:760px}
+h1{max-width:20ch}
+section{padding:32px 0 0;margin-top:32px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:24px 0 0}
+.two .tile .v{font-size:clamp(1.8rem,7vw,2.8rem)}
+.two .a .v{color:var(--s2)}.two .b .v{color:var(--s1)}
+#toy{display:block;width:100%;height:auto}
+#toy text{font-family:inherit;fill:var(--ink-2);font-size:13px;paint-order:stroke;stroke:var(--surface);stroke-width:4px;stroke-linejoin:round}
+#toy .wait{transition:opacity .25s}
+#toy.only .wait{opacity:.12}
+#toy .med{transition:transform .35s}
+@media (prefers-reduced-motion:reduce){#toy .wait,#toy .med{transition:none}}
+#toy-out{margin:12px 0 0;min-height:3.2em}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><b>CourtSight</b><a href="calculator.html">Calculator</a><a href="districts.html">Rankings</a><a href="map.html">Map</a><a href="d/index.html">Districts</a><a href="index.html">Findings</a><a href="paper.html">Paper</a></div></nav>
+<main class="wrap">
+<header class="hero" style="padding:36px 0 0">
+  <div class="kicker">The main finding, in one minute</div>
+  <h1>A common way of measuring court delay halves it</h1>
+  <p class="lede">How long does an ordinary civil suit take in an Indian district court? The same suits give two very different answers.</p>
+  <div class="two">
+    <div class="tile a"><div class="v">{{nv_civ}} months</div><div class="l">median, counting only the suits already decided</div></div>
+    <div class="tile b"><div class="v">{{nv_civ_km}} months</div><div class="l">median, also counting the suits still waiting</div></div>
+  </div>
+</header>
+
+<section>
+  <h2>Why: the slow cases are missing</h2>
+  <p class="prose">A suit that has not been decided has no "time to decision" yet, so a figure built from decided suits leaves it out. But it is often undecided <b>because it is slow</b>. Here are eleven suits filed on the same day, seen three years later.</p>
+  <div class="card">
+    <div class="seg" id="mode" role="group" aria-label="Which suits to count">
+      <button type="button" data-m="only" aria-pressed="false">Only decided suits</button>
+      <button type="button" data-m="all" aria-pressed="true">All eleven suits</button>
+    </div>
+    <svg id="toy" role="img" aria-label="Eleven invented suits: seven decided after 3, 6, 9, 13, 19, 28 and 33 months, four still waiting after 36" style="margin-top:14px"></svg>
+    <p class="prose" id="toy-out" aria-live="polite">The middle suit of all eleven took 28 months. The middle one of the seven already decided took 13.</p>
+    <div class="caption">An invented example, built to give the same two answers as the real suits.</div>
+  </div>
+</section>
+
+<section>
+  <h2>The same thing in {{why_n}} lakh real suits</h2>
+  <p class="prose">Each line shows the share of civil suits still undecided as time passes. The median is where a line crosses half.</p>
+  <div class="card">
+    <h3>Share of civil suits still undecided, by months since filing</h3>
+    <div class="legend"><span><i style="background:var(--s2)"></i>Only decided suits</span><span><i style="background:var(--s1)"></i>Counting suits still waiting</span></div>
+    <div id="c-why"></div>
+    <div class="caption">Civil suits filed up to 2018, from the month their district's records became complete. Of these, {{why_d}} lakh had been decided when the data was collected. The blue line is a Kaplan–Meier estimate, the standard way in medicine to count patients whose outcome is not known yet.</div>
+  </div>
+  <p class="prose">It is not only civil suits. The gap is wide wherever many cases are still open, and small where most end quickly.</p>
+  <div class="card" style="overflow-x:auto"><table><tr><th>Type of case</th><th>Only decided</th><th>Counting waiting</th></tr>{{why_rows}}</table><div class="caption">Median months from filing to decision, on the same cases in both columns.</div></div>
+</section>
+
+<section>
+  <h2>What to ask of any delay figure</h2>
+  <p class="prose"><b>Does it count the cases still waiting?</b> If it is an average over decided cases, treat it as a lower limit.</p>
+  <ul class="prose">
+    <li>"Decided" here means closed in any way, including dismissed, withdrawn or settled.</li>
+    <li>The records hold about {{cv_all}}% of the filings that official figures imply for 2015–2018, and stop with cases filed in 2018. They do not describe today's courts.</li>
+    <li>This is a student project and has not been peer reviewed. The code is public, and mistakes found so far are in the <a href="https://github.com/ArnavGoel98/CourtSight/blob/main/CORRECTIONS.md">corrections log</a>. If you find another, please <a href="https://github.com/ArnavGoel98/CourtSight/issues">say so</a>.</li>
+  </ul>
+  <a class="cta" href="calculator.html">See how long cases took in your district →</a>
+</section>
+</main>
+<footer><div class="wrap">CourtSight by Arnav Goel · <a href="https://github.com/ArnavGoel98/CourtSight">Code and method</a></div></footer>
+<script>
+/*CHARTS*/
+const D=/*DATA*/null;
+(function(){
+  const S=[3,6,9,13,19,28,33,null,null,null,null], svg=document.getElementById("toy"), L=8, rh=25;
+  let mode="all", X, med;
+  const build=()=>{    // drawn at the card's own width, so labels keep their size on a phone
+  const W=Math.max(svg.parentNode.clientWidth-40,240);
+  svg.innerHTML=""; svg.setAttribute("viewBox",`0 0 ${W} 330`); X=m=>L+m/36*(W-L-100);
+  S.forEach((m,i)=>{
+    const g=el("g",{class:m?"done":"wait"},svg), y=12+i*rh, end=X(m||36);
+    el("line",{x1:X(0),x2:end,y1:y,y2:y,stroke:m?"var(--s2)":"var(--s1)","stroke-width":9,"stroke-linecap":"round"},g);
+    el("text",{x:end+12,y:y+4.5},g).textContent=m?m+" months":"still waiting";
+  });
+  for(const t of [0,12,24,36]) el("text",{x:X(t),y:312,"text-anchor":t?"middle":"start"},svg).textContent=t?t/12+(t===12?" year":" years"):"filed";
+  med=el("g",{class:"med"},svg);
+  el("line",{x1:0,x2:0,y1:2,y2:290,stroke:"var(--ink)","stroke-width":2,"stroke-dasharray":"5 4"},med);
+  svg.prepend(med);
+  };
+  const set=m=>{
+    mode=m;
+    svg.classList.toggle("only",m==="only");
+    med.style.transform=`translateX(${X(m==="only"?13:28)}px)`;
+    document.querySelectorAll("#mode button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.m===m));
+    document.getElementById("toy-out").innerHTML=m==="only"
+      ?"Seven suits have been decided, and the middle one took <b>13 months</b>. The four still waiting have dropped out of the count."
+      :"All eleven are counted. The middle one, sixth in line, took <b>28 months</b>. The four still waiting are known to be slower than that.";
+  };
+  document.querySelectorAll("#mode button").forEach(b=>b.onclick=()=>set(b.dataset.m));
+  build(); set("all");
+  onResize(()=>{build(); set(mode);});
+})();
+const draw=()=>lineChart(document.getElementById("c-why"),{x:D.x,xticks:[0,12,24,36,48,60],ymin:0,ymax:1,yticks:[0,.25,.5,.75,1],
+  yfmt:v=>Math.round(v*100)+"%",tipx:v=>v+" months after filing",
+  series:[{name:"Half",values:D.x.map(()=>.5),color:"var(--ink-3)",dash:"3 4",width:1,noTip:true},
+    {name:"Only decided suits",values:D.only,color:"var(--s2)",width:2.5},{name:"Counting suits still waiting",values:D.all,color:"var(--s1)",width:2.5}],
+  marks:D.med.map(v=>({x:v,label:v+(innerWidth<600?"":" months")}))});
+draw(); onResize(draw);
+</script>
+</body>
+</html>
