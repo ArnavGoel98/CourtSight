@@ -138,7 +138,9 @@ def decided_only(c: pd.DataFrame, entry: pd.Series | None = None) -> pd.DataFram
         cum = h.cumsum() / h.sum()
         rows.append({"case_type": ct, "decided_cases": int(h.sum()),
                      "median_months_decided_only": float(cum.index[np.searchsorted(cum.to_numpy(), 0.5)]),
-                     "mean_months_decided_only": float((h.index.to_numpy() * h.to_numpy()).sum() / h.sum())})
+                     "mean_months_decided_only": float((h.index.to_numpy() * h.to_numpy()).sum() / h.sum()),
+                     "curve_decided_only": " ".join(f"{1 - cum.loc[:m].iloc[-1] if cum.index[0] <= m else 1:.3f}"
+                                                    for m in range(0, H + 1, 3))})
     return pd.DataFrame(rows)
 
 
@@ -248,8 +250,13 @@ def main() -> None:
                                   .rename(columns={"median_months": "median_months_kaplan_meier"}), on="case_type")
     if entry is not None:   # Kaplan-Meier on exactly the cases decided_only draws from: no delayed entry needed
         same = pooled.loc[months(c["f"]) >= c["district_id"].map(entry)]
-        naive = naive.merge(km_table(same, args.min_cases)[["case_type", "median_months"]]
-                            .rename(columns={"median_months": "median_months_kaplan_meier_same_cases"}), on="case_type")
+        naive = naive.merge(km_table(same, args.min_cases)[["case_type", "cases", "median_months", "curve_q"]]
+                            .rename(columns={"cases": "same_cases", "median_months": "median_months_kaplan_meier_same_cases"}),
+                            on="case_type")
+        naive[["case_type", "curve_decided_only", "curve_q"]].to_csv(
+            args.out / f"curves_same_cases_{level}.csv", index=False)
+        naive = naive.drop(columns="curve_q")
+    naive = naive.drop(columns="curve_decided_only")
     naive.round(3).to_csv(args.out / f"national_decided_only_{level}.csv", index=False)
     print(naive.round(1).to_string(index=False))
     pd.set_option("display.width", 200)

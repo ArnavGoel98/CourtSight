@@ -14,7 +14,9 @@ jobs:
       - name: Locked 2026 forecast is unchanged
         run: python tests/test_locked_forecast.py
       - name: Grading arithmetic
-        run: python tests/test_grade_2019.py
+        run: |
+          python tests/test_grade_2019.py
+          python tests/test_grade_2026.py
       - name: Time-to-decision and backlog clock arithmetic
         run: |
           python tests/test_time_to_decision.py
